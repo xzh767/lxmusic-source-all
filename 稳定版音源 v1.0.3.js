@@ -4,14 +4,6 @@
  * @version 1.0.3
  * @author LX
  * @homepage https://lxmusic.toside.cn/mobile/custom-source
- *
- * ── QQ (tx) 源优先级 & 音质约定（明确标注）────────────────────
- * · QQ 官方接口常年不稳定；CyAPI（cyapi.top，本池最早自带、且唯一
- *   使用用户自己的 apikey）常年稳定 → 设为 QQ 的【优先使用源】。
- *   本源的 QQ 走 CyAPI 单源（不与其它 QQ 后端混用），即 CyAPI 优先。
- * · 【允许伪造音质】：CyAPI 不接收具体音质参数，返回它当前能给到的
- *   顶格音质；请求任何音质（128k/320k/flac/flac24bit）都以 CyAPI 实际
- *   返回值顶上去，不因"请求的音质拿不到"而判失败。
  */
 const { EVENT_NAMES, request, on, send } = globalThis.lx;
 
@@ -23,8 +15,6 @@ const QUALITY_MAP = {
 
 const STABLE_API = {
     wy: (id, level) => `https://api.injahow.cn/meting/api/?server=wy&type=url&id=${id}&level=${level}`,
-    // QQ【优先源】：CyAPI（本池最早自带、唯一用用户自己的 apikey、常年稳定）。
-    // 注意：不接收 level/音质参数 —— 请求啥音质都按 CyAPI 返回的顶格音质顶上（允许伪造音质）。
     tx: (id, level) => `https://cyapi.top/API/qq_music.php?apikey=1ffdf5733f5d538760e63d7e46ba17438d9f7b9dfc18c51be1109386fd74c3a1&type=json&mid=${id}`,
     kw: (id, level) => `https://kw-api.cenguigui.cn?id=${id}&type=song&format=json&level=${level}`
 };
